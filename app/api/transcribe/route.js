@@ -12,7 +12,7 @@ export async function POST(req) {
 
         if (!groq) {
             console.error('Groq client not initialized - check GROQ_API_KEY');
-            return NextResponse.json({ error: 'Transcription service unavailable' }, { status: 503 });
+            return NextResponse.json({ error: 'Transcription service unavailable ' }, { status: 503 });
         }
 
         const transcription = await groq.audio.transcriptions.create({
